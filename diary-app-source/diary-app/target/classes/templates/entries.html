@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>All Entries – Boston Diary</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<nav>
+    <a class="brand" th:href="@{/}">📓 Boston Diary</a>
+    <a th:href="@{/}">Dashboard</a>
+    <a th:href="@{/entries}">All Entries</a>
+    <div class="nav-actions">
+        <a class="btn-nav" th:href="@{/entries/new}">+ New Entry</a>
+    </div>
+</nav>
+
+<div class="page">
+    <div class="page-header">
+        <h1>All Diary Entries</h1>
+        <p>Search, filter and browse your academic diary.</p>
+    </div>
+
+    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+    <div th:if="${error}"   class="alert alert-error"   th:text="${error}"></div>
+
+    <!-- Filter / Search Bar -->
+    <form th:action="@{/entries}" method="get" class="filter-bar">
+        <div class="fg">
+            <label>Semester</label>
+            <select name="semester">
+                <option value="">All Semesters</option>
+                <option th:each="s : ${semesters}"
+                        th:value="${s.name()}"
+                        th:text="${s.displayName}"
+                        th:selected="${selectedSemester == s.name()}">
+                </option>
+            </select>
+        </div>
+        <div class="fg">
+            <label>From</label>
+            <input type="date" name="from" th:value="${from}"/>
+        </div>
+        <div class="fg">
+            <label>To</label>
+            <input type="date" name="to" th:value="${to}"/>
+        </div>
+        <div class="fg">
+            <label>Keyword (title)</label>
+            <input type="text" name="keyword" placeholder="Search title…" th:value="${keyword}"/>
+        </div>
+        <div class="fg" style="justify-content:flex-end;">
+            <button class="btn btn-primary" type="submit">Search</button>
+        </div>
+        <div class="fg" style="justify-content:flex-end;">
+            <a th:href="@{/entries}" class="btn btn-outline">Clear</a>
+        </div>
+    </form>
+
+    <!-- Results count -->
+    <p style="color:var(--muted); margin-bottom:.8rem; font-size:.9rem;"
+       th:text="'Showing ' + ${#lists.size(entries)} + ' result(s)'"></p>
+
+    <!-- Entry Cards -->
+    <div th:if="${#lists.isEmpty(entries)}" class="card" style="text-align:center; color:var(--muted); padding:2.5rem;">
+        No entries found. <a th:href="@{/entries/new}">Create one now →</a>
+    </div>
+
+    <div th:each="entry : ${entries}" class="entry-card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:.4rem;">
+            <div class="entry-title" th:text="${entry.title}">Title</div>
+            <span class="badge" th:text="${entry.semester.displayName}">Semester</span>
+        </div>
+        <div class="entry-meta" th:text="${#temporals.format(entry.entryDate, 'EEEE, dd MMMM yyyy')}">Date</div>
+        <div class="entry-desc" th:text="${#strings.abbreviate(entry.description, 200)}">Description</div>
+        <div class="entry-actions">
+            <a th:href="@{/entries/{id}(id=${entry.id})}" class="btn btn-primary btn-sm">View</a>
+            <a th:href="@{/entries/{id}/edit(id=${entry.id})}" class="btn btn-outline btn-sm">Edit</a>
+            <a th:href="@{/entries/{id}/delete(id=${entry.id})}" class="btn btn-danger btn-sm">Delete</a>
+        </div>
+    </div>
+</div>
+
+<footer>Boston City Campus &copy; 2026 | HSYD201-1 Diary Application</footer>
+</body>
+</html>

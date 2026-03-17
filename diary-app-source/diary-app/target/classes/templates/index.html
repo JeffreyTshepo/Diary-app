@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Boston Diary – Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+    <a class="brand" th:href="@{/}">📓 Boston Diary</a>
+    <a th:href="@{/}">Dashboard</a>
+    <a th:href="@{/entries}">All Entries</a>
+    <div class="nav-actions">
+        <a class="btn-nav" th:href="@{/entries/new}">+ New Entry</a>
+    </div>
+</nav>
+
+<div class="page">
+    <div class="page-header">
+        <h1>Student Academic Diary</h1>
+        <p>Boston City Campus – record reflections, experiences, and academic progress semester by semester.</p>
+    </div>
+
+    <!-- Flash messages -->
+    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+    <div th:if="${error}"   class="alert alert-error"   th:text="${error}"></div>
+
+    <!-- Stat Cards -->
+    <div class="stat-grid">
+        <div class="stat-card">
+            <h3>Total Entries</h3>
+            <p th:text="${totalEntries}">0</p>
+        </div>
+        <div th:each="entry : ${semesterSummary}" class="stat-card gold">
+            <h3 th:text="${entry.key}">Semester</h3>
+            <p th:text="${entry.value}">0</p>
+        </div>
+    </div>
+
+    <!-- Recent Entries -->
+    <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+            <h2>Recent Entries</h2>
+            <a th:href="@{/entries}" class="btn btn-outline btn-sm">View All</a>
+        </div>
+
+        <div th:if="${#lists.isEmpty(recentEntries)}" style="color:var(--muted); text-align:center; padding:2rem;">
+            No diary entries yet. <a th:href="@{/entries/new}">Create your first entry →</a>
+        </div>
+
+        <div th:each="entry : ${recentEntries}" class="entry-card">
+            <div class="entry-title" th:text="${entry.title}">Title</div>
+            <div class="entry-meta">
+                <span class="badge" th:text="${entry.semester.displayName}">Semester</span>
+                &nbsp;
+                <span th:text="${#temporals.format(entry.entryDate, 'dd MMM yyyy')}">Date</span>
+            </div>
+            <div class="entry-desc" th:text="${#strings.abbreviate(entry.description, 160)}">Description…</div>
+            <div class="entry-actions">
+                <a th:href="@{/entries/{id}(id=${entry.id})}" class="btn btn-primary btn-sm">View</a>
+                <a th:href="@{/entries/{id}/edit(id=${entry.id})}" class="btn btn-outline btn-sm">Edit</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Semester Summary Table -->
+    <div class="card">
+        <h2 style="margin-bottom:1rem;">Entries per Semester</h2>
+        <table class="tbl">
+            <thead>
+                <tr><th>Semester</th><th>Entry Count</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+                <tr th:each="sem : ${semesters}">
+                    <td>
+                        <span class="badge" th:text="${sem.displayName}">Sem</span>
+                    </td>
+                    <td th:text="${semesterSummary[sem.displayName] ?: 0}">0</td>
+                    <td>
+                        <a th:href="@{/entries(semester=${sem.name()})}" class="btn btn-outline btn-sm">Filter</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<footer>Boston City Campus &copy; 2026 | HSYD201-1 Diary Application</footer>
+</body>
+</html>

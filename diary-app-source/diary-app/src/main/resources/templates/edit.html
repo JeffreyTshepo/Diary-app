@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Edit Entry – Boston Diary</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<nav>
+    <a class="brand" th:href="@{/}">📓 Boston Diary</a>
+    <a th:href="@{/}">Dashboard</a>
+    <a th:href="@{/entries}">All Entries</a>
+    <div class="nav-actions">
+        <a class="btn-nav" th:href="@{/entries/new}">+ New Entry</a>
+    </div>
+</nav>
+
+<div class="page">
+    <div class="page-header">
+        <h1>Edit Entry</h1>
+        <p>Update the details of your diary entry.</p>
+    </div>
+
+    <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+    <div class="card">
+        <form th:action="@{/entries/{id}/update(id=${entry.id})}" method="post">
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="title">Title / Topic *</label>
+                    <input id="title" name="title" type="text"
+                           th:value="${entry.title}"
+                           required maxlength="200"/>
+                </div>
+                <div class="form-group">
+                    <label for="semester">Semester *</label>
+                    <select id="semester" name="semester" required>
+                        <option th:each="s : ${semesters}"
+                                th:value="${s.name()}"
+                                th:text="${s.displayName}"
+                                th:selected="${entry.semester == s}">
+                        </option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="entryDate">Entry Date *</label>
+                <input id="entryDate" name="entryDate" type="date"
+                       th:value="${entry.entryDate}" required/>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description / Reflection *</label>
+                <textarea id="description" name="description"
+                          rows="6" required
+                          th:text="${entry.description}"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="futureTasks">Future Tasks (optional)</label>
+                <textarea id="futureTasks" name="futureTasks"
+                          rows="3"
+                          th:text="${entry.futureTasks}"></textarea>
+            </div>
+
+            <div style="display:flex; gap:.7rem; margin-top:.5rem;">
+                <button type="submit" class="btn btn-primary">Update Entry</button>
+                <a th:href="@{/entries/{id}(id=${entry.id})}" class="btn btn-outline">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<footer>Boston City Campus &copy; 2026 | HSYD201-1 Diary Application</footer>
+</body>
+</html>

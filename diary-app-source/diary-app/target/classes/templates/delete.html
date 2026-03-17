@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Delete Entry – Boston Diary</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<nav>
+    <a class="brand" th:href="@{/}">📓 Boston Diary</a>
+    <a th:href="@{/}">Dashboard</a>
+    <a th:href="@{/entries}">All Entries</a>
+    <div class="nav-actions">
+        <a class="btn-nav" th:href="@{/entries/new}">+ New Entry</a>
+    </div>
+</nav>
+
+<div class="page">
+    <div class="page-header">
+        <h1>Delete Entry</h1>
+        <p>This action cannot be undone. Please confirm.</p>
+    </div>
+
+    <div class="card" style="border-left: 4px solid var(--danger);">
+        <p style="font-size:1.05rem; margin-bottom:1rem;">
+            You are about to permanently delete the following entry:
+        </p>
+
+        <div class="entry-card" style="border-left-color: var(--danger);">
+            <div class="entry-title" th:text="${entry.title}">Title</div>
+            <div class="entry-meta">
+                <span class="badge" th:text="${entry.semester.displayName}">Semester</span>
+                &nbsp;
+                <span th:text="${#temporals.format(entry.entryDate, 'dd MMM yyyy')}">Date</span>
+            </div>
+            <div class="entry-desc" th:text="${#strings.abbreviate(entry.description, 200)}">Description</div>
+        </div>
+
+        <div style="display:flex; gap:.7rem; margin-top:1rem;">
+            <form th:action="@{/entries/{id}/delete(id=${entry.id})}" method="post" style="display:inline;">
+                <button type="submit" class="btn btn-danger">Yes, Delete Entry</button>
+            </form>
+            <a th:href="@{/entries/{id}(id=${entry.id})}" class="btn btn-outline">Cancel</a>
+        </div>
+    </div>
+</div>
+
+<footer>Boston City Campus &copy; 2026 | HSYD201-1 Diary Application</footer>
+</body>
+</html>

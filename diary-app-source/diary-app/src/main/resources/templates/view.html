@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title th:text="${entry.title} + ' – Boston Diary'">Entry Detail</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<nav>
+    <a class="brand" th:href="@{/}">📓 Boston Diary</a>
+    <a th:href="@{/}">Dashboard</a>
+    <a th:href="@{/entries}">All Entries</a>
+    <div class="nav-actions">
+        <a class="btn-nav" th:href="@{/entries/new}">+ New Entry</a>
+    </div>
+</nav>
+
+<div class="page">
+    <div class="page-header">
+        <h1 th:text="${entry.title}">Entry Title</h1>
+        <p>
+            <span class="badge" th:text="${entry.semester.displayName}">Semester</span>
+            &nbsp;&nbsp;
+            <span th:text="${#temporals.format(entry.entryDate, 'EEEE, dd MMMM yyyy')}">Date</span>
+        </p>
+    </div>
+
+    <div class="card">
+        <div class="detail-label">Description / Reflection</div>
+        <div class="detail-value" th:text="${entry.description}">Description</div>
+
+        <div th:if="${entry.futureTasks != null and !#strings.isEmpty(entry.futureTasks)}">
+            <div class="detail-label">Future Tasks</div>
+            <div class="detail-value" th:text="${entry.futureTasks}">Tasks</div>
+        </div>
+
+        <div class="detail-label">Created At</div>
+        <div class="detail-value"
+             th:text="${#temporals.format(entry.createdAt, 'dd MMM yyyy HH:mm')}">Created</div>
+
+        <div style="display:flex; gap:.7rem; margin-top:1.5rem; flex-wrap:wrap;">
+            <a th:href="@{/entries/{id}/edit(id=${entry.id})}" class="btn btn-primary">Edit Entry</a>
+            <a th:href="@{/entries/{id}/delete(id=${entry.id})}" class="btn btn-danger">Delete Entry</a>
+            <a th:href="@{/entries}" class="btn btn-outline">← Back to List</a>
+        </div>
+    </div>
+</div>
+
+<footer>Boston City Campus &copy; 2026 | HSYD201-1 Diary Application</footer>
+</body>
+</html>

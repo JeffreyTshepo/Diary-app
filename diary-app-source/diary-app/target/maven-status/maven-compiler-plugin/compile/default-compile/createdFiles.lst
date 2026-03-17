@@ -1,0 +1,9 @@
+com\boston\diary\exception\DiaryException.class
+com\boston\diary\model\DiaryEntry.class
+com\boston\diary\service\DiaryService.class
+com\boston\diary\api\DiaryApiController.class
+com\boston\diary\enums\EntryType.class
+com\boston\diary\repository\DiaryRepository.class
+com\boston\diary\DiaryApplication.class
+com\boston\diary\enums\Semester.class
+com\boston\diary\controller\DiaryWebController.class

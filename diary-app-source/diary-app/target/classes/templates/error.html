@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Error – Boston Diary</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<nav>
+    <a class="brand" th:href="@{/}">📓 Boston Diary</a>
+    <a th:href="@{/}">Dashboard</a>
+    <a th:href="@{/entries}">All Entries</a>
+    <div class="nav-actions">
+        <a class="btn-nav" th:href="@{/entries/new}">+ New Entry</a>
+    </div>
+</nav>
+
+<div class="page" style="text-align:center; padding-top:4rem;">
+    <div class="card" style="max-width:500px; margin:0 auto;">
+        <p style="font-size:3rem;">⚠️</p>
+        <h2 style="color:var(--danger); margin:.5rem 0;">Something went wrong</h2>
+        <p th:text="${error}" style="color:var(--muted); margin:1rem 0;">An error occurred.</p>
+        <a th:href="@{/entries}" class="btn btn-primary">← Back to Entries</a>
+    </div>
+</div>
+
+<footer>Boston City Campus &copy; 2026 | HSYD201-1 Diary Application</footer>
+</body>
+</html>
